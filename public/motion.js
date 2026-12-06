@@ -6,7 +6,7 @@ if ("IntersectionObserver" in window) {
       observer.unobserve(entry.target);
     }
   });
-  const targets = ".experience p, .words, .pricing dl div, .credential a";
+  const targets = ".story article, .experience p, .words, .pricing dl div, .credential a";
   for (const element of document.querySelectorAll(targets)) {
     if (element.getBoundingClientRect().top >= window.innerHeight) observer.observe(element);
   }
