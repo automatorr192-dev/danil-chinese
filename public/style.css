@@ -12,3 +12,34 @@
 .credential a{display:grid;justify-items:center;gap:12px;padding:20px;background:#edf2e4;color:var(--green);text-decoration:underline;text-underline-offset:4px}
 .credential img{display:block;width:100%;height:auto;max-height:750px;object-fit:contain}
 @media(max-width:720px){.credential{grid-template-columns:1fr;gap:8px}.credential a{padding:10px}.pricing dd{font-size:20px}header{flex-wrap:wrap;column-gap:12px}}
+.experience {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.about { row-gap: 24px; }
+.experience p {
+  background: #eaf0e1;
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: 4px;
+  --enter-x: -20px;
+}
+.experience p + p { background: #f2e8d6; --enter-x: 20px; --delay: 80ms; }
+.experience strong { display: block; font: 700 clamp(52px, 6vw, 82px)/1.12 Jost, sans-serif; margin-bottom: 8px; }
+.experience small { font-size: .48em; }
+.pricing dl div:nth-child(2) { --delay: 50ms; }
+.pricing dl div:nth-child(3) { --delay: 100ms; }
+@media (max-width: 720px) {
+  .experience { grid-template-columns: 1fr; gap: 12px; margin-top: 0; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .scroll-enter:not(:focus-within) {
+    animation: enter-section 540ms cubic-bezier(.22, 1, .36, 1) var(--delay, 0ms) backwards;
+  }
+  @keyframes enter-section {
+    from { opacity: .1; transform: translate(var(--enter-x, 0px), 16px); }
+    to { opacity: 1; transform: translate(0, 0); }
+  }
+}
