@@ -31,8 +31,6 @@
 .journey img {width:100%;height:clamp(210px,25vw,420px);object-fit:contain}
 .journey h3 {font:700 clamp(52px,6.6vw,112px)/.93 Jost,sans-serif;letter-spacing:-.05em}
 .gallery {overflow-x:clip}
-.credential {--enter-x:-24px}
-.credential:nth-child(even) {--enter-x:24px}
 @media(min-width:1000px){.hero h1{font-size:clamp(88px,8vw,160px)}.painting img{max-height:clamp(430px,34vw,650px)}}
 @media(max-width:850px){.teaching{grid-template-columns:1fr}}
 @media(max-width:720px){.pricing dd{font-size:20px}header{flex-wrap:wrap;column-gap:12px}.journey{grid-template-columns:1fr}.journey img{height:170px}.experience{gap:10px}.experience p{font-size:16px}}
@@ -40,7 +38,7 @@
 .pricing dl div:nth-child(2) { --delay: 50ms; }
 .pricing dl div:nth-child(3) { --delay: 100ms; }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .scroll-enter:not(:focus-within) {
+  .scroll-enter:not(.lesson,.document-frame):not(:focus-within) {
     animation: enter-section 540ms cubic-bezier(.22, 1, .36, 1) var(--delay, 0ms) backwards;
   }
   .experience p.scroll-enter {
@@ -56,3 +54,49 @@
   }
 }
 @media(max-width:480px){.experience{grid-template-columns:1fr;padding:6px}.experience p{gap:12px}.experience small{display:inline}}
+nav a { min-width: 44px; justify-content: center; }
+.lesson .inner p:not(.label) { text-wrap: pretty; }
+.document-frame { overflow: hidden; }
+.words details:nth-child(2) { --delay: 80ms; }
+.words details:nth-child(3) { --delay: 160ms; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .lesson {
+    position: relative;
+    isolation: isolate;
+    background: var(--bg);
+  }
+
+  .lesson::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #eaf0e1;
+    transform-origin: top;
+  }
+
+  .lesson.scroll-enter::before {
+    animation: lesson-background-in 700ms cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+
+  .document-frame.scroll-enter img {
+    animation: document-in 680ms cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+
+  .credential a:focus-visible img { animation: none; }
+
+  @keyframes lesson-background-in {
+    from { opacity: .35; transform: scaleY(.15); }
+    to { opacity: 1; transform: scaleY(1); }
+  }
+
+  @keyframes document-in {
+    from { clip-path: inset(100% 0 0); transform: translateY(28px); }
+    to { clip-path: inset(0); transform: translateY(0); }
+  }
+}
+
+@media (min-width: 581px) and (prefers-reduced-motion: no-preference) {
+  .credential:nth-child(even) .document-frame.scroll-enter img { animation-delay: 105ms; }
+}
