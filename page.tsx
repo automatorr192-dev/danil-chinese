@@ -19,21 +19,23 @@ export default function Page(){
  <section className="lesson" id="lesson"><div className="inner"><div><p className="label">Из первого урока</p><h2>Прочитайте<br/>по-китайски</h2><p>Под иероглифами — пиньинь. Он подсказывает произношение, а знаки над гласными показывают тон. Попробуйте прочитать слово и откройте перевод.</p></div><div className="words">{words.map(([han,py,ru])=><details key={han}><summary><span className="han" lang="zh">{han}</span><span>{py}</span><span className="plus" aria-hidden="true">+</span><span className="sr">Показать или скрыть перевод</span></summary><p>{ru}</p></details>)}</div></div></section>
  <section className="about" id="about">
    <div className="about-title"><p className="label">О преподавателе</p><h2>Данил Минеев</h2></div>
-   <div className="story">
-     <article className="study">
-       <h3>Больше трёх лет<br/>с китайским</h3>
+   <div className="teaching">
+     <div className="study">
+       <h3>Больше трёх лет с китайским</h3>
        <p>Я сдал международный экзамен <strong>HSK 4</strong> и окончил второй курс Института Конфуция с отличием.</p>
-     </article>
-     <article className="journey">
-       <img src="./media/crane.webp" alt="" loading="lazy" width="420" height="270"/>
-       <div><h3>В Китай по гранту</h3>
-       <p>Я выиграл грант на летний лагерь при Ляонинском университете. Там я практиковал китайский и знакомился с культурой страны.</p></div>
-     </article>
+     </div>
+     <div className="experience" aria-label="Опыт преподавания">
+       <p><strong>1,5 <small>года</small></strong> индивидуальных занятий</p>
+       <p><strong>6 <small>месяцев</small></strong> групповых занятий</p>
+     </div>
    </div>
-   <div className="experience" aria-label="Опыт преподавания">
-     <p><strong>1,5 <small>года</small></strong> индивидуальных занятий</p>
-     <p><strong>6 <small>месяцев</small></strong> групповых занятий</p>
-   </div> </section>
+   <article className="journey">
+     <img src="./media/crane.webp" alt="" loading="lazy" width="420" height="270"/>
+     <div><h3>В Китай<br/>по гранту</h3>
+       <p>Я выиграл грант на летний лагерь при Ляонинском университете. Там я практиковал китайский и знакомился с культурой страны.</p>
+     </div>
+   </article>
+ </section>
  <section className="pricing" id="prices">
    <h2>Стоимость занятий</h2>
    <p>Каждое занятие длится 90 минут.</p>

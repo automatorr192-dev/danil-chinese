@@ -16,50 +16,43 @@
 .credential img {display:block;width:100%;height:clamp(340px,33vw,625px);object-fit:contain}
 .credential h3 {margin-top:16px;font-size:clamp(26px,2.7vw,46px);line-height:1.12}
 .credential p {margin:8px 0 0}
-.about-title,.story {grid-column:1/-1}
-.story {display:grid;grid-template-columns:1fr 1.15fr}
-.story article {padding:clamp(26px,3.8vw,72px);position:relative;overflow:hidden}
-.story h3 {font-size:clamp(34px,3.6vw,66px);letter-spacing:-.04em;line-height:1.06}
-.story p {font-size:clamp(18px,1.35vw,25px);max-width:39ch;margin-top:24px;text-wrap:pretty}
-.study {background:#394632;color:#fffbf5;display:flex;flex-direction:column;justify-content:space-between}
-.journey {background:#f2e8d6;padding-top:clamp(90px,9vw,165px)!important}
-.journey img {position:absolute;right:4%;top:4%;width:35%;height:40%;object-fit:contain;object-position:top right}
-.journey div {position:relative}
+ .about {display:block}
+.about-title {margin-bottom:clamp(24px,3vw,54px)}
+.teaching,.journey {display:grid;align-items:center;gap:clamp(24px,4vw,70px)}
+.teaching {grid-template-columns: minmax(0,.8fr) minmax(0,1.3fr);padding:clamp(24px,4vw,72px);background:#394632;color:#fffbf5;overflow:clip}
+.study h3 {font-size:clamp(33px,3.8vw,66px);line-height:1.04;letter-spacing:-.04em}
+.study p,.journey p {font-size:clamp(18px,1.35vw,25px);max-width:39ch;margin-top:24px;text-wrap:pretty}
+.experience {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.experience p {display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:clamp(16px,2.4vw,42px);border-radius:8px;background:#d7e2c5;color:#33402d;--enter-x:-52px;--turn:-4deg;--rest:-1.5deg;transform:rotate(var(--rest))}
+.experience p+p {background:#f2dfb6;--enter-x:52px;--turn:4deg;--rest:1.5deg;--delay:150ms}
+.experience strong {font:700 clamp(46px,6vw,102px)/1 Jost,sans-serif}
+.experience small {display:block;font-size:.42em}
+.journey {grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);background:#f2e8d6;padding:clamp(30px,5vw,90px)}
+.journey img {width:100%;height:clamp(210px,25vw,420px);object-fit:contain}
+.journey h3 {font:700 clamp(52px,6.6vw,112px)/.93 Jost,sans-serif;letter-spacing:-.05em}
+.gallery {overflow-x:clip}
+.credential {--enter-x:-24px}
+.credential:nth-child(even) {--enter-x:24px}
 @media(min-width:1000px){.hero h1{font-size:clamp(88px,8vw,160px)}.painting img{max-height:clamp(430px,34vw,650px)}}
-@media(max-width:720px){.story{grid-template-columns:1fr}.pricing dd{font-size:20px}header{flex-wrap:wrap;column-gap:12px}}
+@media(max-width:850px){.teaching{grid-template-columns:1fr}}
+@media(max-width:720px){.pricing dd{font-size:20px}header{flex-wrap:wrap;column-gap:12px}.journey{grid-template-columns:1fr}.journey img{height:170px}.experience{gap:10px}.experience p{font-size:16px}}
 @media(max-width:580px){.gallery{grid-template-columns:1fr}.credential img{height:clamp(320px,110vw,525px)}}
-@media screen and (prefers-reduced-motion:no-preference){
-  .story .scroll-enter h3 {animation:headline-in 620ms cubic-bezier(.22,1,.36,1) both}
-  @keyframes headline-in {from{clip-path:inset(0 0 100%);transform:translateY(.22em)}to{clip-path:inset(0);transform:none}}
-}
-.experience {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 24px;
-}
-.about { row-gap: 24px; }
-.experience p {
-  background: #eaf0e1;
-  padding: clamp(24px, 4vw, 48px);
-  border-radius: 4px;
-  --enter-x: -20px;
-}
-.experience p + p { background: #f2e8d6; --enter-x: 20px; --delay: 80ms; }
-.experience strong { display: block; font: 700 clamp(52px, 6vw, 82px)/1.12 Jost, sans-serif; margin-bottom: 8px; }
-.experience small { font-size: .48em; }
 .pricing dl div:nth-child(2) { --delay: 50ms; }
 .pricing dl div:nth-child(3) { --delay: 100ms; }
-@media (max-width: 720px) {
-  .experience { grid-template-columns: 1fr; gap: 12px; margin-top: 0; }
-}
 @media screen and (prefers-reduced-motion: no-preference) {
   .scroll-enter:not(:focus-within) {
     animation: enter-section 540ms cubic-bezier(.22, 1, .36, 1) var(--delay, 0ms) backwards;
+  }
+  .experience p.scroll-enter {
+    animation: card-in 760ms cubic-bezier(.2,.8,.2,1) var(--delay,0ms) backwards;
+  }
+  @keyframes card-in {
+    from {opacity:0; transform:translateX(var(--enter-x)) rotate(var(--turn))}
+    to {opacity:1; transform:rotate(var(--rest))}
   }
   @keyframes enter-section {
     from { opacity: .1; transform: translate(var(--enter-x, 0px), 16px); }
     to { opacity: 1; transform: translate(0, 0); }
   }
 }
+@media(max-width:480px){.experience{grid-template-columns:1fr;padding:6px}.experience p{gap:12px}.experience small{display:inline}}
