@@ -38,7 +38,7 @@
 .pricing dl div:nth-child(2) { --delay: 50ms; }
 .pricing dl div:nth-child(3) { --delay: 100ms; }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .scroll-enter:not(.lesson,.document-frame):not(:focus-within) {
+  .scroll-enter:not(.lesson):not(:focus-within) {
     animation: enter-section 540ms cubic-bezier(.22, 1, .36, 1) var(--delay, 0ms) backwards;
   }
   .experience p.scroll-enter {
@@ -80,23 +80,8 @@ nav a { min-width: 44px; justify-content: center; }
     animation: lesson-background-in 700ms cubic-bezier(.22, 1, .36, 1) backwards;
   }
 
-  .document-frame.scroll-enter img {
-    animation: document-in 680ms cubic-bezier(.22, 1, .36, 1) backwards;
-  }
-
-  .credential a:focus-visible img { animation: none; }
-
   @keyframes lesson-background-in {
     from { opacity: .35; transform: scaleY(.15); }
     to { opacity: 1; transform: scaleY(1); }
   }
-
-  @keyframes document-in {
-    from { clip-path: inset(100% 0 0); transform: translateY(28px); }
-    to { clip-path: inset(0); transform: translateY(0); }
-  }
-}
-
-@media (min-width: 581px) and (prefers-reduced-motion: no-preference) {
-  .credential:nth-child(even) .document-frame.scroll-enter img { animation-delay: 105ms; }
 }

@@ -6,10 +6,8 @@ if ("IntersectionObserver" in window) {
       observer.unobserve(entry.target);
     }
   }, { threshold: 0.1 });
-  const targets = ".journey div, .experience p, .lesson, .words details, .pricing dl div, .document-frame";
+  const targets = ".journey div, .experience p, .lesson, .words details, .pricing dl div";
   for (const element of document.querySelectorAll(targets)) {
     if (element.matches(".lesson") || element.getBoundingClientRect().top >= window.innerHeight) observer.observe(element);
   }
 }
-
-
